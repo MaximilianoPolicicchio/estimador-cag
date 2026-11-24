@@ -1,0 +1,13 @@
+[project]
+name = "estimador-cag"
+version = "0.1.0"
+description = "Estimador de proyectos de software con contexto estático"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic-settings",
+    "httpx",
+    "python-dotenv",
+]

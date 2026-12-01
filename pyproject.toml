@@ -8,6 +8,6 @@ dependencies = [
     "fastapi",
     "uvicorn[standard]",
     "pydantic-settings",
-    "httpx",
+    "httpx[socks]",
     "python-dotenv",
 ]

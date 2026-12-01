@@ -20,6 +20,18 @@ curl.exe -i "http://127.0.0.1:8000/api/v1/estimate" -H "Content-Type: applicatio
 
 `GET /health` comprueba que la aplicación responde. `POST /api/v1/estimate` comprueba además la integración con OpenAI y usa crédito. El campo `model` muestra la versión que respondió y `provider` indica el proveedor.
 
+## Chat con Streamlit
+
+Desde la raíz, con `OPENAI_API_KEY` configurada en `.env`:
+
+```powershell
+uv run --with-requirements requirements-streamlit.txt streamlit run streamlit_app.py
+```
+
+Abrí [el chat](http://localhost:8501), pegá una transcripción y probá un ajuste con un segundo mensaje. La interfaz reutiliza el prompt CAG de FastAPI y llama a OpenAI mediante el mismo servicio Python, así que puede ejecutarse sin iniciar Uvicorn. La respuesta se muestra a medida que llegan los fragmentos. Durante la sesión, el historial queda visible y se envía al modelo para que entienda los ajustes.
+
+El panel lateral muestra el prompt, los ejemplos y las métricas de la última generación completada. Si necesitás probar una transcripción distinta desde cero, abrí el chat en otra pestaña.
+
 ## Cómo viaja la transcripción
 
 1. `app/routers/estimations.py` recibe el JSON y valida `transcription`. Swagger y curl son clientes de esta API.
